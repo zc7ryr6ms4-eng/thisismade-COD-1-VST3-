@@ -1,0 +1,55 @@
+== Compressor static curve (thr -10 dBu, fast, 400 ms) ==
+ratio 1.5:1  in   -20-> -20.0  in   -15-> -15.0  in   -10-> -10.5  in    -5->  -6.7  in    +0->  -3.3  in    +5->  +0.0  in   +10->  +3.4  
+ratio 2.0:1  in   -20-> -20.0  in   -15-> -15.0  in   -10-> -10.8  in    -5->  -7.7  in    +0->  -5.0  in    +5->  -2.5  in   +10->  -0.0  
+ratio 3.0:1  in   -20-> -20.0  in   -15-> -15.0  in   -10-> -11.4  in    -5->  -9.0  in    +0->  -7.0  in    +5->  -5.3  in   +10->  -3.7  
+ratio 4.0:1  in   -20-> -20.0  in   -15-> -15.0  in   -10-> -11.9  in    -5->  -9.9  in    +0->  -8.4  in    +5->  -7.1  in   +10->  -6.0  
+ratio 6.0:1  in   -20-> -20.0  in   -15-> -15.0  in   -10-> -12.6  in    -5-> -11.3  in    +0-> -10.3  in    +5->  -9.4  in   +10->  -8.6  
+
+== Ratio check, input thr+10 -> thr+20 (thr -20, as in tech handbook) ==
+ratio 1.5:1 -> 10 dB in gives 6.69 dB out (effective 1.50:1)
+ratio 2.0:1 -> 10 dB in gives 5.00 dB out (effective 2.00:1)
+ratio 3.0:1 -> 10 dB in gives 3.30 dB out (effective 3.03:1)
+ratio 4.0:1 -> 10 dB in gives 2.49 dB out (effective 4.01:1)
+ratio 6.0:1 -> 10 dB in gives 1.66 dB out (effective 6.03:1)
+
+== Limiter: 10 -> 20 dBu step, thr +10 (spec: <0.1 dB change)==
+out +9.93 -> +10.03 dBu  change 0.10 dB
+
+== THD at 1 kHz ==
+comp/limit out, +9 dBu in:         0.034 %  (hardware spec <0.075%)
+comp 6:1, +20 dB gain, thr -18, 0 dBu: 0.110 %  (spec <0.2%), GR 17.0 dB
+limit, thr +4, +17 dBu in:          0.113 %  (spec <0.45%)
+colour only, 40 Hz at +18 dBu:      1.227 %  (transformer LF saturation)
+
+== Timing: GR attack/recovery (comp thr -20, 4:1, burst +0 dBu) ==
+rec 100  burst   30 ms: GR 15.8 dB, recovery to 37% in    100 ms, attack(90%) 2.8 ms
+rec 100  burst 2000 ms: GR 15.8 dB, recovery to 37% in    100 ms, attack(90%) 2.8 ms
+rec 400  burst   30 ms: GR 16.0 dB, recovery to 37% in    400 ms, attack(90%) 2.8 ms
+rec 400  burst 2000 ms: GR 16.0 dB, recovery to 37% in    400 ms, attack(90%) 2.8 ms
+rec 800  burst   30 ms: GR 16.0 dB, recovery to 37% in    800 ms, attack(90%) 2.8 ms
+rec 800  burst 2000 ms: GR 16.0 dB, recovery to 37% in    800 ms, attack(90%) 2.8 ms
+rec 1500 burst   30 ms: GR 16.1 dB, recovery to 37% in   1500 ms, attack(90%) 2.8 ms
+rec 1500 burst 2000 ms: GR 16.0 dB, recovery to 37% in   1500 ms, attack(90%) 2.8 ms
+rec a1   burst   30 ms: GR 15.8 dB, recovery to 37% in    100 ms, attack(90%) 2.8 ms
+rec a1   burst 2000 ms: GR 15.8 dB, recovery to 37% in   1404 ms, attack(90%) 2.8 ms
+rec a2   burst   30 ms: GR 15.6 dB, recovery to 37% in     50 ms, attack(90%) 2.7 ms
+rec a2   burst 2000 ms: GR 15.6 dB, recovery to 37% in   3508 ms, attack(90%) 2.7 ms
+
+== Stereo link: L at +0 dBu, R silent ==
+link off: GR L 15.8 dB, GR R 0.0 dB
+link on : GR L 15.8 dB, GR R 15.8 dB
+
+== Auto gain: output level vs input level after 10 s ==
+4:1, thr -20, 0 dBu in         auto off in  +0.0 dBu -> out -15.75 dBu  (correction  +0.0 dB)
+4:1, thr -20, 0 dBu in         auto on  in  +0.0 dBu -> out  -0.14 dBu  (correction +15.6 dB)
+6:1, thr -20, +10 dB gain       auto off in  +0.0 dBu -> out  -8.43 dBu  (correction  +0.0 dB)
+6:1, thr -20, +10 dB gain       auto on  in  +0.0 dBu -> out  -0.08 dBu  (correction  +8.4 dB)
+2:1 + limiter, +20 dB gain      auto off in  +4.0 dBu -> out  +4.07 dBu  (correction  +0.0 dB)
+2:1 + limiter, +20 dB gain      auto on  in  +4.0 dBu -> out  +4.00 dBu  (correction  -0.1 dB)
+1.5:1, thr +10 (no GR)          auto off in -10.0 dBu -> out  +2.00 dBu  (correction  +0.0 dB)
+1.5:1, thr +10 (no GR)          auto on  in -10.0 dBu -> out  -9.89 dBu  (correction -11.9 dB)
+loud/quiet bursts, auto on: input contrast 20.0 dB, output contrast 8.8 dB, RMS level change over last 4 s -0.14 dB
+after 10 s of silence: correction +15.0 dB -> +15.6 dB (should hold)
+
+== Bypass is bit-exact ==
+max diff 0.0e+00
