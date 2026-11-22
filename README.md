@@ -12,7 +12,9 @@ Unter [**Releases**](../../releases) die Datei `thisismade-cod-1_<version>_amd64
 sudo apt install ./thisismade-cod-1_1.0.0_amd64.deb
 ```
 
-Oder Doppelklick auf die `.deb` und „Installieren“. Das Plugin landet in `/usr/lib/vst3/thisismade COD-1.vst3`.
+Oder Doppelklick auf die `.deb` und „Installieren“.
+
+Ohne Installer: `thisismade-COD-1-linux-x86_64-vst3.zip` aus dem Release entpacken und den Ordner `thisismade COD-1.vst3` nach `~/.vst3/` kopieren. Das Plugin landet in `/usr/lib/vst3/thisismade COD-1.vst3`.
 Danach in der DAW die Plug-ins neu scannen; es heißt **thisismade COD-1** (Kategorie Dynamics).
 
 - **REAPER:** Options → Preferences → Plug-ins → VST → *Re-scan*. `/usr/lib/vst3` ist standardmäßig in der Liste.

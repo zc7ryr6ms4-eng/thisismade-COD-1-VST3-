@@ -1,0 +1,13 @@
+thisismade COD-1 1.0.0 - VST3 fuer Linux (x86_64, Ubuntu 24.04 oder neuer)
+
+Installation (Terminal, in diesem Ordner):
+
+    mkdir -p ~/.vst3
+    rm -rf ~/.vst3/thisismade.vst3          # alte Version entfernen, falls vorhanden
+    cp -r "thisismade COD-1.vst3" ~/.vst3/
+
+Dann in REAPER: Options > Preferences > Plug-ins > VST > "Re-scan".
+Das Plugin heisst "thisismade COD-1" (unter Dynamics).
+
+Die ".vst3" ist ein Ordner - bitte den ganzen Ordner kopieren.
+Schrift: Inter (SIL Open Font License), siehe Inter-LICENSE.txt.

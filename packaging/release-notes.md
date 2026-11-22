@@ -8,3 +8,9 @@
 
 Installiert nach `/usr/lib/vst3/thisismade COD-1.vst3`. Entfernen mit `sudo apt remove thisismade-cod-1`.
 Falls du vorher die alte `thisismade.vst3` nach `~/.vst3` kopiert hast, diese löschen, damit das Plugin nicht doppelt erscheint.
+
+### Ohne Installer: VST3 direkt
+`thisismade-COD-1-linux-x86_64-vst3.zip` herunterladen, entpacken und den Ordner `thisismade COD-1.vst3` nach `~/.vst3/` kopieren:
+```bash
+mkdir -p ~/.vst3 && cp -r "thisismade COD-1.vst3" ~/.vst3/
+```

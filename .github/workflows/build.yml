@@ -38,6 +38,13 @@ jobs:
           packaging/build-deb.sh "build/Thisismade_artefacts/Release/VST3/thisismade COD-1.vst3" "$VERSION"
           dpkg-deb --info thisismade-cod-1_*_amd64.deb
 
+      - name: Zip the VST3 bundle
+        run: |
+          cp packaging/INSTALL-vst3.txt build/Thisismade_artefacts/Release/VST3/INSTALL.txt
+          cp Resources/fonts/Inter-LICENSE.txt build/Thisismade_artefacts/Release/VST3/
+          (cd build/Thisismade_artefacts/Release/VST3 && zip -r -q "$GITHUB_WORKSPACE/thisismade-COD-1-linux-x86_64-vst3.zip" "thisismade COD-1.vst3" INSTALL.txt Inter-LICENSE.txt)
+          unzip -l thisismade-COD-1-linux-x86_64-vst3.zip
+
       - name: Test install
         run: |
           sudo apt-get install -y ./thisismade-cod-1_*_amd64.deb
@@ -46,14 +53,16 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: thisismade-cod-1-deb
-          path: thisismade-cod-1_*_amd64.deb
+          name: thisismade-cod-1-linux
+          path: |
+            thisismade-cod-1_*_amd64.deb
+            thisismade-COD-1-linux-x86_64-vst3.zip
 
       - name: Publish GitHub release
         if: startsWith(github.ref, 'refs/tags/v')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" thisismade-cod-1_*_amd64.deb \
+          gh release create "$GITHUB_REF_NAME" thisismade-cod-1_*_amd64.deb thisismade-COD-1-linux-x86_64-vst3.zip \
             --title "thisismade COD-1 $GITHUB_REF_NAME (Linux VST3)" --notes-file packaging/release-notes.md \
-          || gh release upload "$GITHUB_REF_NAME" thisismade-cod-1_*_amd64.deb --clobber
+          || gh release upload "$GITHUB_REF_NAME" thisismade-cod-1_*_amd64.deb thisismade-COD-1-linux-x86_64-vst3.zip --clobber
