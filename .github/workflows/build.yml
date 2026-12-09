@@ -1,9 +1,10 @@
-name: Build thisismade COD-1 (Linux VST3 + .deb)
+name: Build thisismade COD-1 (Linux VST3 + CLAP + .deb)
 
 on:
   push:
     branches: [main]
     tags: ['v*']
+  pull_request:
   release:
     types: [published]
   workflow_dispatch:
@@ -22,20 +23,26 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y libasound2-dev libjack-jackd2-dev libx11-dev libxinerama-dev libxext-dev \
             libxrandr-dev libxcursor-dev libxcomposite-dev libxrender-dev \
-            libfreetype6-dev libfontconfig1-dev libgl1-mesa-dev
+            libfreetype6-dev libfontconfig1-dev libgl1-mesa-dev xvfb
 
       - name: Configure
         run: cmake -B build -DCMAKE_BUILD_TYPE=Release
 
-      - name: Build VST3
-        run: cmake --build build --config Release --target Thisismade_VST3 dsp_test --parallel 4
+      - name: Build VST3 and CLAP
+        run: cmake --build build --config Release --target Thisismade_VST3 Thisismade_CLAP dsp_test --parallel 4
 
       - name: DSP self-test
         run: ./build/dsp_test | tail -n 25
 
+      - name: Check the CLAP with clap-validator
+        run: |
+          cargo install --locked --git https://github.com/free-audio/clap-validator --tag 0.3.2 clap-validator
+          xvfb-run -a clap-validator validate --only-failed \
+            "build/Thisismade_artefacts/Release/CLAP/thisismade COD-1.clap"
+
       - name: Build .deb
         run: |
-          VERSION=1.0.0
+          VERSION=1.1.0
           if [[ "$GITHUB_REF" == refs/tags/v* ]]; then VERSION="${GITHUB_REF_NAME#v}"; fi
           if [[ "${{ github.event_name }}" == "release" ]]; then VERSION="${{ github.event.release.tag_name }}"; VERSION="${VERSION#v}"; fi
           packaging/build-deb.sh "build/Thisismade_artefacts/Release/VST3/thisismade COD-1.vst3" "$VERSION"
@@ -48,10 +55,18 @@ jobs:
           (cd build/Thisismade_artefacts/Release/VST3 && zip -r -q "$GITHUB_WORKSPACE/thisismade-COD-1-linux-x86_64-vst3.zip" "thisismade COD-1.vst3" INSTALL.txt Inter-LICENSE.txt)
           unzip -l thisismade-COD-1-linux-x86_64-vst3.zip
 
+      - name: Zip the CLAP
+        run: |
+          cp packaging/INSTALL-clap.txt build/Thisismade_artefacts/Release/CLAP/INSTALL.txt
+          cp Resources/fonts/Inter-LICENSE.txt build/Thisismade_artefacts/Release/CLAP/
+          (cd build/Thisismade_artefacts/Release/CLAP && zip -r -q "$GITHUB_WORKSPACE/thisismade-COD-1-linux-x86_64-clap.zip" "thisismade COD-1.clap" INSTALL.txt Inter-LICENSE.txt)
+          unzip -l thisismade-COD-1-linux-x86_64-clap.zip
+
       - name: Test install
         run: |
           sudo apt-get install -y ./thisismade-cod-1_*_amd64.deb
           ls -la "/usr/lib/vst3/thisismade COD-1.vst3/Contents/x86_64-linux/"
+          test -f "/usr/lib/clap/thisismade COD-1.clap"
           sudo apt-get remove -y thisismade-cod-1
 
       - uses: actions/upload-artifact@v4
@@ -66,13 +81,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release upload "${{ github.event.release.tag_name }}" thisismade-cod-1_*_amd64.deb thisismade-COD-1-linux-x86_64-vst3.zip --clobber -R "${{ github.repository }}"
+          gh release upload "${{ github.event.release.tag_name }}" thisismade-cod-1_*_amd64.deb thisismade-COD-1-linux-x86_64-vst3.zip thisismade-COD-1-linux-x86_64-clap.zip --clobber -R "${{ github.repository }}"
 
       - name: Publish GitHub release
         if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" thisismade-cod-1_*_amd64.deb thisismade-COD-1-linux-x86_64-vst3.zip \
-            --title "thisismade COD-1 $GITHUB_REF_NAME (Linux VST3)" --notes-file packaging/release-notes.md \
-          || gh release upload "$GITHUB_REF_NAME" thisismade-cod-1_*_amd64.deb thisismade-COD-1-linux-x86_64-vst3.zip --clobber
+          gh release create "$GITHUB_REF_NAME" thisismade-cod-1_*_amd64.deb thisismade-COD-1-linux-x86_64-vst3.zip thisismade-COD-1-linux-x86_64-clap.zip \
+            --title "thisismade COD-1 $GITHUB_REF_NAME (Linux VST3 + CLAP)" --notes-file packaging/release-notes.md \
+          || gh release upload "$GITHUB_REF_NAME" thisismade-cod-1_*_amd64.deb thisismade-COD-1-linux-x86_64-vst3.zip thisismade-COD-1-linux-x86_64-clap.zip --clobber

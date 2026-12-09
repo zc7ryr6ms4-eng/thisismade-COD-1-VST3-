@@ -1,4 +1,4 @@
-thisismade COD-1 1.0.0 - VST3 fuer Linux (x86_64, Ubuntu 24.04 oder neuer)
+thisismade COD-1 - VST3 fuer Linux (x86_64, Ubuntu 24.04 oder neuer)
 
 Installation (Terminal, in diesem Ordner):
 

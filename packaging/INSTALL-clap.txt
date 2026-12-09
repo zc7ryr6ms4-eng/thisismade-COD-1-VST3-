@@ -1,0 +1,12 @@
+thisismade COD-1 - CLAP fuer Linux (x86_64, Ubuntu 24.04 oder neuer)
+
+Installation (Terminal, in diesem Ordner):
+
+    mkdir -p ~/.clap
+    cp "thisismade COD-1.clap" ~/.clap/
+
+Dann in der DAW die Plug-ins neu scannen (REAPER: Options > Preferences > Plug-ins > CLAP > "Re-scan").
+Das Plugin heisst "thisismade COD-1".
+
+Die ".clap" ist unter Linux eine einzelne Datei.
+Schrift: Inter (SIL Open Font License), siehe Inter-LICENSE.txt.
