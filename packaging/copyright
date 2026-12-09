@@ -8,7 +8,7 @@ Comment: thisismade COD-1 diode bridge limiter / compressor plug-in.
  Built with the JUCE framework (https://juce.com). JUCE is used under its
  own licence terms (AGPLv3 or a JUCE licence).
 
-Files: usr/lib/vst3/*
+Files: usr/lib/vst3/* usr/lib/clap/*
 Comment: The embedded typeface Inter is Copyright (c) 2016 The Inter Project
  Authors and is licensed under the SIL Open Font License 1.1; the full licence
  text is in /usr/share/doc/thisismade-cod-1/Inter-LICENSE.txt.

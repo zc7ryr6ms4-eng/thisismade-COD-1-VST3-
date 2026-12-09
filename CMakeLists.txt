@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project(Thisismade VERSION 1.0.0 LANGUAGES C CXX)
+project(Thisismade VERSION 1.1.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -24,6 +24,13 @@ else()
         GIT_SHALLOW    ON)
     FetchContent_MakeAvailable(JUCE)
 endif()
+
+# CLAP: JUCE does not build this format itself, so the clap-juce-extensions (MIT) add it.
+include(FetchContent)
+FetchContent_Declare(clap-juce-extensions
+    GIT_REPOSITORY https://github.com/free-audio/clap-juce-extensions.git
+    GIT_TAG        1a1f724153f7fe9960804b045d8d708f3eb29ac3)
+FetchContent_MakeAvailable(clap-juce-extensions)
 
 juce_add_plugin(Thisismade
     COMPANY_NAME            "thisismade"
@@ -78,6 +85,13 @@ target_link_libraries(Thisismade
         juce::juce_recommended_config_flags
         juce::juce_recommended_lto_flags
         juce::juce_recommended_warning_flags)
+
+# Adds the target Thisismade_CLAP -> build/Thisismade_artefacts/Release/CLAP/thisismade COD-1.clap
+clap_juce_extensions_plugin(TARGET Thisismade
+    CLAP_ID "de.thisismade.diodecomp"
+    CLAP_FEATURES audio-effect compressor limiter stereo mono
+    CLAP_MANUAL_URL "https://github.com/zc7ryr6ms4-eng/thisismade-COD-1-VST3-"
+    CLAP_SUPPORT_URL "https://github.com/zc7ryr6ms4-eng/thisismade-COD-1-VST3-")
 
 # Framework-free DSP test (no JUCE needed): cmake --build . --target dsp_test
 add_executable(dsp_test tests/dsp_test.cpp)
