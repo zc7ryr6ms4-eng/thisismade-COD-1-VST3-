@@ -1,0 +1,21 @@
+thisismade COD-1 - VST3, Audio Unit und CLAP für macOS (Apple Silicon und Intel)
+
+Installation:
+
+1. "thisismade COD-1 installieren.pkg" doppelt anklicken.
+2. macOS meldet, dass der Entwickler nicht überprüft werden kann, weil der Installer
+   nicht von Apple notarisiert ist. Dann: Systemeinstellungen > Datenschutz & Sicherheit,
+   ganz nach unten scrollen, "Dennoch öffnen".
+3. In der DAW die Plug-ins neu scannen. Das Plugin heißt "thisismade COD-1".
+
+Ohne Installer: die Dateien aus "Plugins einzeln" kopieren nach
+    .vst3       /Library/Audio/Plug-Ins/VST3
+    .component  /Library/Audio/Plug-Ins/Components
+    .clap       /Library/Audio/Plug-Ins/CLAP
+Lädt die DAW sie danach nicht, im Terminal:
+    sudo xattr -dr com.apple.quarantine "/Library/Audio/Plug-Ins/VST3/thisismade COD-1.vst3"
+    sudo xattr -dr com.apple.quarantine "/Library/Audio/Plug-Ins/Components/thisismade COD-1.component"
+    sudo xattr -dr com.apple.quarantine "/Library/Audio/Plug-Ins/CLAP/thisismade COD-1.clap"
+
+Entfernen: die drei Dateien aus diesen Ordnern löschen.
+Schrift: Inter (SIL Open Font License), siehe Inter-LICENSE.txt.

@@ -1,10 +1,17 @@
-# thisismade COD-1 · VST3 und CLAP für Linux
+# thisismade COD-1 · VST3, AU und CLAP für Linux und macOS
 
-Stereo **Diode-Bridge Limiter / Kompressor** nach dem Vorbild des 33609, als VST3 und CLAP für Linux, im Design des thisismade CDP-2.
+Stereo **Diode-Bridge Limiter / Kompressor** nach dem Vorbild des 33609, für Linux (VST3, CLAP) und macOS (VST3, Audio Unit, CLAP), im Design des thisismade CDP-2.
 
 ![thisismade COD-1](screenshot.png)
 
-## Installieren
+## Installieren auf macOS (Apple Silicon und Intel)
+1. `thisismade-COD-1-*-macOS.dmg` unter [**Releases**](../../releases) herunterladen, öffnen und den Installer darin starten, oder direkt `thisismade-COD-1-*-macOS.pkg` laden. Beide installieren dasselbe.
+2. Der Installer ist nicht von Apple notarisiert. Blockiert macOS ihn: **Systemeinstellungen → Datenschutz & Sicherheit → „Dennoch öffnen“**.
+3. In der DAW die Plug-ins neu scannen.
+
+Installiert VST3, Audio Unit und CLAP nach `/Library/Audio/Plug-Ins`.
+
+## Installieren auf Linux
 
 Unter [**Releases**](../../releases) die Datei `thisismade-cod-1_<version>_amd64.deb` herunterladen, dann:
 
@@ -68,7 +75,15 @@ cmake --build build --target Thisismade_VST3 Thisismade_CLAP --parallel
 packaging/build-deb.sh "build/Thisismade_artefacts/Release/VST3/thisismade COD-1.vst3" 1.1.0
 ```
 
-Jeder Push auf `main` baut das Plugin und die `.deb` mit GitHub Actions. Ein Tag `v*` (z. B. `v1.1.0`) erstellt automatisch ein Release mit der `.deb` und den Archiven für VST3 und CLAP.
+macOS (Xcode und CMake nötig), ergibt `.pkg` und `.dmg` in `dist/`:
+
+```bash
+cmake -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --target Thisismade_VST3 Thisismade_AU Thisismade_CLAP --parallel
+packaging/build-macos.sh 1.1.0
+```
+
+Jeder Push auf `main` baut und prüft beide Systeme mit GitHub Actions. Ein Release entsteht über *Actions → Run workflow* mit Versionsnummer oder über ein Tag `v*`.
 
 ## Lizenzen
 
