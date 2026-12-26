@@ -102,8 +102,8 @@ jobs:
       - name: Configure (universal)
         run: cmake -B build -DCMAKE_BUILD_TYPE=Release "-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64"
 
-      - name: Build VST3, AU, CLAP and Standalone
-        run: cmake --build build --config Release --target Thisismade_VST3 Thisismade_AU Thisismade_CLAP Thisismade_Standalone dsp_test --parallel 4
+      - name: Build VST3, AU and CLAP
+        run: cmake --build build --config Release --target Thisismade_VST3 Thisismade_AU Thisismade_CLAP dsp_test --parallel 4
 
       - name: DSP self-test
         run: ./build/dsp_test | tail -n 25
@@ -139,21 +139,6 @@ jobs:
           unzip -q pluginval.zip
           pluginval.app/Contents/MacOS/pluginval --strictness-level 5 --validate-in-process \
             --validate "/Library/Audio/Plug-Ins/VST3/thisismade COD-1.vst3"
-
-      - name: Screenshot on macOS
-        continue-on-error: true
-        run: |
-          mkdir -p shot
-          open "build/Thisismade_artefacts/Release/Standalone/thisismade COD-1.app"
-          sleep 12
-          screencapture -x shot/macos.png
-          ls -la shot
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: macos-screenshot
-          path: shot
-          if-no-files-found: ignore
 
       - uses: actions/upload-artifact@v4
         with:
